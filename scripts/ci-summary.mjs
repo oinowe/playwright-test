@@ -3,10 +3,13 @@
 // file named by $GITHUB_STEP_SUMMARY. Dependency-free; safe to run locally by
 // pointing GITHUB_STEP_SUMMARY at any writable path.
 
-import { readFileSync, appendFileSync } from 'node:fs'
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs'
 
 const RESULTS = process.env.PW_RESULTS ?? 'results.json'
 const SUMMARY = process.env.GITHUB_STEP_SUMMARY
+// Standalone copy of the rendered table; the PR-comment step reads this file so
+// the comment and the run-page summary always match.
+const SUMMARY_FILE = process.env.PW_SUMMARY_FILE ?? 'summary.md'
 
 // Playwright statuses map onto four buckets for the summary.
 const ICON = { passed: '✅', failed: '❌', timedOut: '⏱️', flaky: '🟡', skipped: '⚪️' }
@@ -73,18 +76,21 @@ function build(report) {
 }
 
 const report = loadReport(RESULTS)
+// Emit the markdown to every relevant sink: the standalone file (for the PR
+// comment), the GitHub step summary (if in Actions), and stdout.
+function emit(md) {
+  writeFileSync(SUMMARY_FILE, md + '\n')
+  if (SUMMARY) {
+    appendFileSync(SUMMARY, md + '\n')
+    console.log(`ci-summary: wrote summary to ${SUMMARY} and ${SUMMARY_FILE}`)
+  } else {
+    console.log(md)
+  }
+}
+
 if (!report) {
-  const fallback = `## ⚠️ Playwright\n\nNo \`${RESULTS}\` found — the test run may not have produced a report.\n`
-  if (SUMMARY) appendFileSync(SUMMARY, fallback)
-  else console.log(fallback)
+  emit(`## ⚠️ Playwright\n\nNo \`${RESULTS}\` found — the test run may not have produced a report.`)
   process.exit(0)
 }
 
-const { md } = build(report)
-if (SUMMARY) {
-  appendFileSync(SUMMARY, md + '\n')
-  console.log(`ci-summary: wrote summary for run to ${SUMMARY}`)
-} else {
-  // No GitHub summary target (e.g. local run) — print to stdout.
-  console.log(md)
-}
+emit(build(report).md)

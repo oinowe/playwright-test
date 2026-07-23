@@ -9,7 +9,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "playwright test",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "test:update": "docker run --rm --ipc=host -e PW_VISUAL=1 -v \"$(pwd)\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.61.1-jammy sh -c \"npm ci && npx playwright test --project=visual --update-snapshots\""
   },
   "dependencies": {
     "react": "^18.3.1",

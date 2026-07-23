@@ -9,6 +9,10 @@ playwright-report
 blob-report
 .playwright
 results.json
+summary.md
+# Only the Linux (CI) visual baselines are committed; ignore other platforms.
+tests/**/*-darwin.png
+tests/**/*-win32.png
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
