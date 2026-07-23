@@ -44,6 +44,8 @@ export default defineConfig({
     { name: 'webkit', testMatch: functional, use: { ...devices['Desktop Safari'] } },
     { name: 'Mobile Chrome', testMatch: functional, use: { ...devices['Pixel 5'] } },
     { name: 'Mobile Safari', testMatch: functional, use: { ...devices['iPhone 13'] } },
+    // Accessibility scan — one engine is enough (axe checks the DOM).
+    { name: 'a11y', testMatch: ['a11y.spec.ts'], use: { ...devices['Desktop Chrome'] } },
     // Visual regression — pinned to one engine on Linux (see visualEnabled above).
     ...(visualEnabled
       ? [{ name: 'visual', testMatch: ['visual.spec.ts'], use: { ...devices['Desktop Chrome'] } }]

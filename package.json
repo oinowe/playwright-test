@@ -11,13 +11,14 @@
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",
-    "test:update": "docker run --rm --ipc=host -e PW_VISUAL=1 -v \"$(pwd)\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.61.1-jammy sh -c \"npm ci && npx playwright test --project=visual --update-snapshots\""
+    "test:update": "bash scripts/visual-update.sh"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.61.1",
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^5.4.11"
