@@ -31,6 +31,11 @@ npm run test:ui   # open the Playwright UI runner
 
 An AI agent can instead execute any case by following its **Steps** section directly.
 
+**In CI:** `.github/workflows/playwright.yml` runs this suite on every push and PR
+(clean streaming logs + inline failure annotations + a pass/fail summary table on the
+run page + a downloadable HTML report). The report for the latest `main` run is
+published at <https://oinowe.github.io/playwright-test/>.
+
 ## Locator conventions
 
 | Element | Locator |
