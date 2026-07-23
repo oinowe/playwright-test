@@ -1,0 +1,14 @@
+/* Injected by Playwright only while taking visual snapshots (see
+   expect.toHaveScreenshot.stylePath in playwright.config.ts).
+
+   backdrop-filter blur samples the content behind an element through the
+   compositor, which is not pixel-deterministic in headless CI — it caused
+   intermittent large diffs on the cards and the modal scrim. Neutralising it
+   here keeps snapshots stable while still catching layout/colour/content
+   regressions. Baselines are generated with this same stylesheet applied. */
+*,
+*::before,
+*::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

@@ -26,6 +26,10 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+    # GitHub Actions overrides HOME to /github/home (owned by another uid), which
+    # makes Firefox refuse to launch as root. Point HOME back at root's home.
+    env:
+      HOME: /root
     steps:
       - uses: actions/checkout@v4
 

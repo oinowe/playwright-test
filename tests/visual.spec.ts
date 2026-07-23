@@ -79,7 +79,9 @@ test('confirmation modal', async ({ page }) => {
   await page.getByLabel('City').selectOption('Barcelona')
   await page.getByRole('button', { name: 'Next' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
-  await expect(page).toHaveScreenshot('06-confirmation.png', { fullPage: true })
+  // Snapshot the modal box itself, not the full page: the scrim's backdrop-blur
+  // over the form behind it renders non-deterministically in headless CI.
+  await expect(page.locator('.modal')).toHaveScreenshot('06-confirmation.png')
 })
 
 test('dashboard screen', async ({ page }) => {

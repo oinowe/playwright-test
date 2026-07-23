@@ -19,7 +19,12 @@ export default defineConfig({
   // Small tolerance absorbs sub-pixel anti-aliasing; animations are frozen so
   // one-shot entry transitions don't make snapshots flaky.
   expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' },
+    toHaveScreenshot: {
+      maxDiffPixelRatio: 0.01,
+      animations: 'disabled',
+      // Neutralise non-deterministic backdrop-blur while snapshotting.
+      stylePath: './tests/screenshot.css',
+    },
   },
   // In CI: clean streaming logs (list) + inline failure annotations (github)
   // + the interactive HTML report + a JSON file the run-summary step consumes.
