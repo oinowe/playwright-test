@@ -19,6 +19,18 @@ over the **same** flow:
 | **Entry** | `/` opens the Sign-up screen |
 | **Flow** | Sign-up → Welcome → Role → Skills → Profile → Confirmation → Dashboard |
 
+## Running these tests
+
+The Playwright blocks below are also assembled into `tests/onboarding.spec.ts`.
+`playwright.config.ts` boots the dev server automatically, so:
+
+```bash
+npm test          # run all 15 cases headless (last verified: 15 passed)
+npm run test:ui   # open the Playwright UI runner
+```
+
+An AI agent can instead execute any case by following its **Steps** section directly.
+
 ## Locator conventions
 
 | Element | Locator |
